@@ -23,6 +23,7 @@ public class SecurityConfiguration {
                 .requestMatchers(HttpMethod.POST, "/books/*/edit").hasAnyRole("USER", "ADMIN")
                 .requestMatchers("/books/**").hasRole("ADMIN")   // create, delete
                 .requestMatchers("/admin/**").hasRole("ADMIN")
+                    .requestMatchers("/api/slow", "/api/books/*/reindex", "/actuator/**").permitAll()
                 .anyRequest().denyAll())
             .formLogin(form -> form.permitAll())
             .logout(logout -> logout.logoutSuccessUrl("/?logout"));
